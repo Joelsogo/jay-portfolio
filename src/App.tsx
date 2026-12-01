@@ -2,14 +2,22 @@ import { useState, useEffect } from 'react'
 import Header from './components/Header'
 import BottomNav from './components/BottomNav'
 import Home from './components/Home'
-import About from './components/About'
 import Skills from './components/Skills'
+import About from './components/About'
 import Experience from './components/Experience'
 import Projects from './components/Projects'
+import Certifications from './components/Certifications'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 
-export type SectionId = 'home' | 'about' | 'skills' | 'experience' | 'projects' | 'contact'
+export type SectionId =
+  | 'home'
+  | 'about'
+  | 'skills'
+  | 'experience'
+  | 'projects'
+  | 'certificates'
+  | 'contact'
 
 function App() {
   const [active, setActive] = useState<SectionId>('home')
@@ -22,7 +30,7 @@ function App() {
           if (e.isIntersecting) setActive(e.target.id as SectionId)
         })
       },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+      { rootMargin: '-30% 0px -55% 0px', threshold: 0 }
     )
     sections.forEach((s) => observer.observe(s))
     return () => observer.disconnect()
@@ -36,7 +44,7 @@ function App() {
           if (e.isIntersecting) e.target.classList.add('visible')
         })
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
     )
     els.forEach((el) => io.observe(el))
     return () => io.disconnect()
@@ -52,10 +60,11 @@ function App() {
       <Header active={active} onNavigate={scrollTo} />
       <main>
         <Home onNavigate={scrollTo} />
-        <About />
         <Skills />
+        <About />
         <Experience />
         <Projects />
+        <Certifications />
         <Contact />
       </main>
       <Footer />

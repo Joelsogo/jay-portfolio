@@ -1,5 +1,6 @@
 import { FiArrowUpRight, FiDownload } from 'react-icons/fi'
 import type { SectionId } from '../App'
+import { PORTRAIT_SRC } from '../portraitData'
 
 interface Props {
   onNavigate: (id: SectionId) => void
@@ -42,7 +43,7 @@ export default function Home({ onNavigate }: Props) {
             <div className="frame">
               <img
                 className="photo"
-                src={`${import.meta.env.BASE_URL}portrait.jpg`}
+                src={PORTRAIT_SRC}
                 alt="Joel Oluwasogo"
                 onError={(e) => {
                   const el = e.currentTarget

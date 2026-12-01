@@ -28,7 +28,7 @@ export default function Footer() {
         .footer {
           border-top: 1px solid var(--border);
           padding: 2.5rem 0 calc(1.75rem + var(--safe-bottom));
-          background: rgba(5, 8, 15, 0.8);
+          background: rgba(11, 13, 18, 0.8);
           margin-top: auto;
         }
         @media (max-width: 899px) {
@@ -41,8 +41,8 @@ export default function Footer() {
         }
         .mark {
           width: 28px; height: 28px; border-radius: 8px;
-          background: linear-gradient(135deg, #2dd4bf, #0d9488);
-          color: #042f2e; font-weight: 800; font-size: 0.85rem;
+          background: linear-gradient(135deg, #6c7cff, #5eead4);
+          color: #0b0d12; font-weight: 800; font-size: 0.85rem;
           display: grid; place-items: center;
         }
         .name { font-weight: 700; font-size: 1rem; }
@@ -59,10 +59,8 @@ export default function Footer() {
           transition: color 0.2s, border-color 0.2s, background 0.2s, transform 0.2s;
         }
         .links a:hover {
-          color: var(--accent);
-          border-color: var(--border-hover);
-          background: var(--accent-dim);
-          transform: translateY(-2px);
+          color: var(--accent); border-color: rgba(124,140,255,0.4);
+          background: var(--accent-soft); transform: translateY(-2px);
         }
         .copy { color: var(--text-muted); font-size: 0.75rem; }
       `}</style>

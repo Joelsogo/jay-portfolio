@@ -1,6 +1,12 @@
 import { useState } from 'react'
 import { FiMail, FiPhone, FiMapPin, FiSend, FiLinkedin, FiGithub } from 'react-icons/fi'
 
+/**
+ * Replace with your Formspree form ID from https://formspree.io
+ * Example: 'xpwzgkqy'
+ */
+const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'
+
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
 
@@ -8,12 +14,33 @@ export default function Contact() {
     e.preventDefault()
     const form = e.currentTarget
     const data = new FormData(form)
-    const name = data.get('name')
-    const email = data.get('email')
-    const message = data.get('message')
-    window.location.href = `mailto:joeloluwasogo@gmail.com?subject=Portfolio contact from ${name}&body=${encodeURIComponent(String(message))}%0A%0AFrom: ${email}`
-    setStatus('ok')
-    form.reset()
+
+    if (!FORMSPREE_ID || FORMSPREE_ID === 'YOUR_FORMSPREE_ID') {
+      const name = data.get('name')
+      const email = data.get('email')
+      const message = data.get('message')
+      window.location.href = `mailto:joeloluwasogo@gmail.com?subject=Portfolio contact from ${name}&body=${encodeURIComponent(String(message))}%0A%0AFrom: ${email}`
+      setStatus('ok')
+      form.reset()
+      return
+    }
+
+    setStatus('sending')
+    try {
+      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
+        method: 'POST',
+        body: data,
+        headers: { Accept: 'application/json' },
+      })
+      if (res.ok) {
+        setStatus('ok')
+        form.reset()
+      } else {
+        setStatus('error')
+      }
+    } catch {
+      setStatus('error')
+    }
   }
 
   return (
@@ -22,7 +49,10 @@ export default function Contact() {
         <div className="section-head reveal">
           <span className="eyebrow">Contact</span>
           <h2>Let&apos;s Work Together</h2>
-          <p>Open to QA, evaluation, research, and support roles. Send a message anytime.</p>
+          <p>
+            Open to QA, troubleshooting, evaluation, research, and support roles.
+            Send a message and I&apos;ll respond as soon as possible.
+          </p>
         </div>
 
         <div className="grid">
@@ -37,12 +67,27 @@ export default function Contact() {
             </div>
             <div className="field">
               <label htmlFor="message">Message</label>
-              <textarea id="message" name="message" rows={4} placeholder="How can I help?" required />
+              <textarea id="message" name="message" rows={5} placeholder="How can I help?" required />
             </div>
-            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={status === 'sending'}>
+            <button
+              type="submit"
+              className="btn btn-primary"
+              style={{ width: '100%' }}
+              disabled={status === 'sending'}
+            >
               <FiSend size={15} />
-              {status === 'ok' ? 'Thanks — email client opened' : 'Send Message'}
+              {status === 'sending'
+                ? 'Sending…'
+                : status === 'ok'
+                  ? 'Message sent — thank you'
+                  : 'Send Message'}
             </button>
+            {status === 'error' && (
+              <p className="msg err">Something went wrong. Please email me directly.</p>
+            )}
+            {status === 'ok' && FORMSPREE_ID !== 'YOUR_FORMSPREE_ID' && (
+              <p className="msg ok">Thanks — I&apos;ll reply shortly.</p>
+            )}
           </form>
 
           <div className="info">
@@ -83,38 +128,39 @@ export default function Contact() {
 
       <style>{`
         .grid { display: grid; gap: 1.35rem; }
-        .form { padding: 1.65rem; }
-        .field { margin-bottom: 1.1rem; }
+        .form { padding: 1.75rem 1.6rem; }
+        .field { margin-bottom: 1.15rem; }
         .field label {
-          display: block; font-size: 0.78rem; font-weight: 550;
-          color: var(--text-secondary); margin-bottom: 0.4rem;
+          display: block; font-size: 0.76rem; font-weight: 600;
+          color: var(--text-secondary); margin-bottom: 0.45rem; letter-spacing: 0.02em;
         }
         .field input, .field textarea {
-          width: 100%; padding: 0.85rem 1rem;
-          background: rgba(11, 13, 18, 0.6); border: 1px solid var(--border);
-          border-radius: 12px; color: var(--text); font-family: inherit; font-size: 0.9rem;
+          width: 100%; padding: 0.88rem 1.05rem;
+          background: rgba(11, 13, 18, 0.65); border: 1px solid var(--border);
+          border-radius: 12px; color: var(--text); font-family: inherit; font-size: 0.92rem;
           transition: border-color 0.2s, box-shadow 0.2s;
         }
         .field input:focus, .field textarea:focus {
-          outline: none; border-color: var(--accent);
-          box-shadow: 0 0 0 3px var(--accent-soft);
+          outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft);
         }
+        .msg { margin-top: 0.9rem; font-size: 0.85rem; text-align: center; }
+        .msg.ok { color: var(--accent-2); }
+        .msg.err { color: #f87171; }
         .info { display: grid; gap: 0.8rem; }
         .row {
-          display: flex; align-items: center; gap: 1rem;
-          padding: 1rem 1.15rem;
+          display: flex; align-items: center; gap: 1rem; padding: 1.05rem 1.2rem;
         }
         .row:hover { transform: translateX(3px); }
         .icon {
-          width: 42px; height: 42px; border-radius: 12px;
+          width: 44px; height: 44px; border-radius: 12px;
           background: var(--accent-soft); color: var(--accent);
           display: grid; place-items: center; flex-shrink: 0;
           border: 1px solid rgba(124, 140, 255, 0.2);
         }
-        .row strong { display: block; font-size: 0.85rem; margin-bottom: 0.1rem; }
+        .row strong { display: block; font-size: 0.86rem; margin-bottom: 0.12rem; letter-spacing: -0.01em; }
         .row span:last-child { color: var(--text-muted); font-size: 0.8rem; }
         @media (min-width: 768px) {
-          .grid { grid-template-columns: 1.15fr 1fr; align-items: start; }
+          .grid { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 1.5rem; }
         }
       `}</style>
     </section>

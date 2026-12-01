@@ -2,10 +2,10 @@ import { useState } from 'react'
 import { FiMail, FiPhone, FiMapPin, FiSend, FiLinkedin, FiGithub } from 'react-icons/fi'
 
 /**
- * Replace with your Formspree form ID from https://formspree.io
- * Example: 'xpwzgkqy'
+ * Formspree form ID (optional). Default: messages open mailto joeloluwasogo@gmail.com
+ * To enable Formspree later: create a form at formspree.io and paste the ID here.
  */
-const FORMSPREE_ID = 'YOUR_FORMSPREE_ID'
+const FORMSPREE_ID = ''
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
@@ -15,7 +15,7 @@ export default function Contact() {
     const form = e.currentTarget
     const data = new FormData(form)
 
-    if (!FORMSPREE_ID || FORMSPREE_ID === 'YOUR_FORMSPREE_ID') {
+    if (!FORMSPREE_ID) {
       const name = data.get('name')
       const email = data.get('email')
       const message = data.get('message')
@@ -85,7 +85,7 @@ export default function Contact() {
             {status === 'error' && (
               <p className="msg err">Something went wrong. Please email me directly.</p>
             )}
-            {status === 'ok' && FORMSPREE_ID !== 'YOUR_FORMSPREE_ID' && (
+            {status === 'ok' && FORMSPREE_ID && (
               <p className="msg ok">Thanks — I&apos;ll reply shortly.</p>
             )}
           </form>

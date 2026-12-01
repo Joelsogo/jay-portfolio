@@ -1,3 +1,5 @@
+import { PORTRAIT_SRC } from '../portraitData'
+
 export default function About() {
   return (
     <section id="about" className="section">
@@ -7,7 +9,7 @@ export default function About() {
             <div className="photo-card">
               <img
                 className="photo"
-                src={`${import.meta.env.BASE_URL}portrait.jpg`}
+                src={PORTRAIT_SRC}
                 alt="Joel Oluwasogo"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none'

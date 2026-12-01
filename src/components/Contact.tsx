@@ -1,49 +1,28 @@
 import { useState } from 'react'
 import { FiMail, FiPhone, FiMapPin, FiSend, FiLinkedin, FiGithub } from 'react-icons/fi'
 
-const FORMSPREE_ID = 'YOUR_FORM_ID'
-
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'ok' | 'error'>('idle')
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
     const form = e.currentTarget
-
-    if (FORMSPREE_ID === 'YOUR_FORM_ID') {
-      const data = new FormData(form)
-      const name = data.get('name')
-      const email = data.get('email')
-      const message = data.get('message')
-      window.location.href = `mailto:joeloluwasogo@gmail.com?subject=Portfolio contact from ${name}&body=${encodeURIComponent(String(message))}%0A%0AFrom: ${email}`
-      setStatus('ok')
-      form.reset()
-      return
-    }
-
-    setStatus('sending')
-    try {
-      const res = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        setStatus('ok')
-        form.reset()
-      } else setStatus('error')
-    } catch {
-      setStatus('error')
-    }
+    const data = new FormData(form)
+    const name = data.get('name')
+    const email = data.get('email')
+    const message = data.get('message')
+    window.location.href = `mailto:joeloluwasogo@gmail.com?subject=Portfolio contact from ${name}&body=${encodeURIComponent(String(message))}%0A%0AFrom: ${email}`
+    setStatus('ok')
+    form.reset()
   }
 
   return (
     <section id="contact" className="section">
       <div className="container">
-        <div className="section-header reveal">
-          <span className="label">Contact</span>
-          <h2>Get in touch</h2>
-          <p>Open to QA, evaluation, research, and support roles</p>
+        <div className="section-head reveal">
+          <span className="eyebrow">Contact</span>
+          <h2>Let&apos;s Work Together</h2>
+          <p>Open to QA, evaluation, research, and support roles. Send a message anytime.</p>
         </div>
 
         <div className="grid">
@@ -60,12 +39,10 @@ export default function Contact() {
               <label htmlFor="message">Message</label>
               <textarea id="message" name="message" rows={4} placeholder="How can I help?" required />
             </div>
-            <button type="submit" className="btn btn-primary" disabled={status === 'sending'} style={{ width: '100%' }}>
+            <button type="submit" className="btn btn-primary" style={{ width: '100%' }} disabled={status === 'sending'}>
               <FiSend size={15} />
-              {status === 'sending' ? 'Sending…' : status === 'ok' ? 'Sent — thank you' : 'Send message'}
+              {status === 'ok' ? 'Thanks — email client opened' : 'Send Message'}
             </button>
-            {status === 'error' && <p className="msg err">Something went wrong. Please email me directly.</p>}
-            {status === 'ok' && <p className="msg ok">Thanks — I'll reply as soon as possible.</p>}
           </form>
 
           <div className="info">
@@ -87,7 +64,13 @@ export default function Contact() {
               )
               const cls = `card row reveal reveal-delay-${Math.min(i + 1, 4)}`
               return item.href ? (
-                <a key={item.label} href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className={cls}>
+                <a
+                  key={item.label}
+                  href={item.href}
+                  target={item.href.startsWith('http') ? '_blank' : undefined}
+                  rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+                  className={cls}
+                >
                   {content}
                 </a>
               ) : (
@@ -107,18 +90,15 @@ export default function Contact() {
           color: var(--text-secondary); margin-bottom: 0.4rem;
         }
         .field input, .field textarea {
-          width: 100%; padding: 0.8rem 1rem;
-          background: rgba(5, 8, 15, 0.6); border: 1px solid var(--border);
-          border-radius: 12px; color: var(--text); font-family: inherit;
-          font-size: 0.9rem; transition: border-color 0.2s, box-shadow 0.2s;
+          width: 100%; padding: 0.85rem 1rem;
+          background: rgba(11, 13, 18, 0.6); border: 1px solid var(--border);
+          border-radius: 12px; color: var(--text); font-family: inherit; font-size: 0.9rem;
+          transition: border-color 0.2s, box-shadow 0.2s;
         }
         .field input:focus, .field textarea:focus {
           outline: none; border-color: var(--accent);
-          box-shadow: 0 0 0 3px var(--accent-dim);
+          box-shadow: 0 0 0 3px var(--accent-soft);
         }
-        .msg { margin-top: 0.85rem; font-size: 0.85rem; text-align: center; }
-        .msg.ok { color: var(--accent); }
-        .msg.err { color: #f87171; }
         .info { display: grid; gap: 0.8rem; }
         .row {
           display: flex; align-items: center; gap: 1rem;
@@ -127,9 +107,9 @@ export default function Contact() {
         .row:hover { transform: translateX(3px); }
         .icon {
           width: 42px; height: 42px; border-radius: 12px;
-          background: var(--accent-dim); color: var(--accent);
+          background: var(--accent-soft); color: var(--accent);
           display: grid; place-items: center; flex-shrink: 0;
-          border: 1px solid rgba(45, 212, 191, 0.15);
+          border: 1px solid rgba(124, 140, 255, 0.2);
         }
         .row strong { display: block; font-size: 0.85rem; margin-bottom: 0.1rem; }
         .row span:last-child { color: var(--text-muted); font-size: 0.8rem; }

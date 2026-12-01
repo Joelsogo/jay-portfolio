@@ -1,14 +1,12 @@
 import { useState, useEffect } from 'react'
-import { FiMenu, FiX, FiDownload } from 'react-icons/fi'
+import { FiMenu, FiX } from 'react-icons/fi'
 import type { SectionId } from '../App'
 
 const links: { id: SectionId; label: string }[] = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'contact', label: 'Contact' },
+  { id: 'projects', label: 'Portfolio' },
+  { id: 'certificates', label: 'Certificates' },
 ]
 
 interface Props {
@@ -21,7 +19,7 @@ export default function Header({ active, onNavigate }: Props) {
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20)
+    const onScroll = () => setScrolled(window.scrollY > 12)
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
@@ -30,8 +28,8 @@ export default function Header({ active, onNavigate }: Props) {
     <header className={`header ${scrolled ? 'scrolled' : ''}`}>
       <div className="container inner">
         <button className="logo" onClick={() => onNavigate('home')} aria-label="Home">
-          <span className="mark">J</span>
-          <span className="name">Joel Oluwasogo</span>
+          <span className="dot" />
+          Available for new projects
         </button>
 
         <nav className={`nav ${open ? 'open' : ''}`}>
@@ -44,14 +42,12 @@ export default function Header({ active, onNavigate }: Props) {
               {l.label}
             </button>
           ))}
-          <a
-            className="btn btn-primary resume-btn"
-            href="https://www.linkedin.com/in/joel-oluwasogo-563257179/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            className="btn btn-primary contact-cta"
+            onClick={() => { onNavigate('contact'); setOpen(false) }}
           >
-            <FiDownload size={14} /> Resume
-          </a>
+            Contact Me
+          </button>
         </nav>
 
         <button className="menu" aria-label="Menu" onClick={() => setOpen(!open)}>
@@ -61,51 +57,42 @@ export default function Header({ active, onNavigate }: Props) {
 
       <style>{`
         .header {
-          position: sticky; top: 0; z-index: 100;
-          height: var(--header-h);
-          background: rgba(5, 8, 15, 0.55);
-          backdrop-filter: blur(20px) saturate(1.4);
-          -webkit-backdrop-filter: blur(20px) saturate(1.4);
+          position: sticky; top: 0; z-index: 100; height: var(--header-h);
+          background: rgba(11, 13, 18, 0.55);
+          backdrop-filter: blur(18px) saturate(1.3);
+          -webkit-backdrop-filter: blur(18px) saturate(1.3);
           border-bottom: 1px solid transparent;
-          transition: border-color 0.3s, background 0.3s, box-shadow 0.3s;
+          transition: background 0.25s, border-color 0.25s, box-shadow 0.25s;
         }
         .header.scrolled {
-          background: rgba(5, 8, 15, 0.85);
+          background: rgba(11, 13, 18, 0.9);
           border-bottom-color: var(--border);
-          box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+          box-shadow: 0 8px 30px rgba(0,0,0,0.35);
         }
-        .inner {
-          display: flex; align-items: center; justify-content: space-between;
-          height: 100%;
-        }
+        .inner { display: flex; align-items: center; justify-content: space-between; height: 100%; }
         .logo {
-          display: flex; align-items: center; gap: 0.65rem;
-          transition: opacity 0.2s;
+          display: inline-flex; align-items: center; gap: 0.55rem;
+          font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);
+          padding: 0.45rem 0.85rem; border-radius: 999px;
+          border: 1px solid var(--border); background: rgba(255,255,255,0.02);
         }
-        .logo:hover { opacity: 0.9; }
-        .mark {
-          width: 36px; height: 36px; border-radius: 11px;
-          background: linear-gradient(135deg, #2dd4bf, #0d9488);
-          color: #042f2e;
-          display: grid; place-items: center;
-          font-weight: 800; font-size: 1rem;
-          box-shadow: 0 4px 14px rgba(45, 212, 191, 0.3);
+        .dot {
+          width: 8px; height: 8px; border-radius: 50%;
+          background: #34d399; box-shadow: 0 0 10px rgba(52, 211, 153, 0.7);
+          animation: pulse 2s ease-in-out infinite;
         }
-        .name { font-weight: 700; font-size: 0.95rem; letter-spacing: -0.02em; }
-        .nav { display: none; align-items: center; gap: 0.1rem; }
+        @keyframes pulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.55; transform: scale(0.85); }
+        }
+        .nav { display: none; align-items: center; gap: 0.15rem; }
         .link {
-          padding: 0.45rem 0.85rem; border-radius: 10px;
-          font-size: 0.84rem; font-weight: 500;
-          color: var(--text-secondary); transition: all 0.2s var(--ease);
+          padding: 0.5rem 0.9rem; border-radius: 999px;
+          font-size: 0.86rem; font-weight: 500; color: var(--text-secondary);
+          transition: all 0.2s;
         }
-        .link:hover {
-          color: var(--text); background: rgba(255,255,255,0.04);
-        }
-        .link.active {
-          color: var(--accent);
-          background: var(--accent-dim);
-        }
-        .resume-btn { margin-left: 0.6rem; padding: 0.5rem 1.1rem; font-size: 0.8rem; }
+        .link:hover, .link.active { color: var(--text); background: rgba(255,255,255,0.05); }
+        .contact-cta { margin-left: 0.5rem; padding: 0.55rem 1.15rem; font-size: 0.82rem; }
         .menu { display: flex; padding: 0.4rem; color: var(--text); border-radius: 10px; }
         .menu:hover { background: rgba(255,255,255,0.05); }
         @media (min-width: 900px) {
@@ -116,19 +103,13 @@ export default function Header({ active, onNavigate }: Props) {
           .nav.open {
             display: flex; flex-direction: column; align-items: stretch;
             position: absolute; top: var(--header-h); left: 0; right: 0;
-            background: rgba(5, 8, 15, 0.96);
-            backdrop-filter: blur(24px);
+            background: rgba(11, 13, 18, 0.97); backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border);
-            padding: 0.85rem 1.35rem 1.35rem; gap: 0.3rem;
-            animation: slideDown 0.3s var(--ease);
+            padding: 0.9rem 1.25rem 1.25rem; gap: 0.25rem;
             box-shadow: 0 20px 40px rgba(0,0,0,0.4);
           }
-          .nav.open .link { text-align: left; padding: 0.8rem 1rem; font-size: 0.95rem; }
-          .nav.open .resume-btn { margin: 0.6rem 0 0; width: 100%; }
-        }
-        @keyframes slideDown {
-          from { opacity: 0; transform: translateY(-10px); }
-          to { opacity: 1; transform: translateY(0); }
+          .nav.open .link { text-align: left; padding: 0.85rem 1rem; }
+          .nav.open .contact-cta { margin: 0.5rem 0 0; width: 100%; }
         }
       `}</style>
     </header>
